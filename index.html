@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>C3-SAGE-E v1 — Chapter 3 SAGE and Suppression Gap Lab</title>
+<style>
+:root{--bg:#f5f7f4;--panel:#ffffff;--ink:#1d2529;--muted:#5f6b70;--line:#d9e2dd;--accent:#1f766e;--accent2:#314f7a;--warn:#8a5a00;--soft:#edf6f3;--soft2:#eef2f8;--danger:#8d2d22;--shadow:0 10px 30px rgba(20,40,50,.08)}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.48} 
+header{background:linear-gradient(135deg,#102c37,#1f766e);color:#fff;padding:28px 18px 34px;border-bottom:5px solid rgba(255,255,255,.18)}
+.header-inner{max-width:1120px;margin:0 auto} h1{margin:0;font-size:clamp(1.7rem,3vw,2.8rem);line-height:1.08} .subtitle{font-size:1.05rem;max-width:900px;opacity:.94;margin-top:10px}
+nav{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.2) blur(8px);z-index:10;border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1120px;margin:0 auto;display:flex;gap:8px;flex-wrap:wrap;padding:8px 12px}.nav-inner a{font-size:.9rem;color:#24434a;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 10px;background:#fff}.nav-inner a:hover{background:var(--soft)}
+main{max-width:1120px;margin:0 auto;padding:18px 12px 60px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0;box-shadow:var(--shadow)}
+.card h2{font-size:1.35rem;margin:.1rem 0 .6rem}.card h3{font-size:1.05rem;margin:1.1rem 0 .4rem}.small{font-size:.92rem;color:var(--muted)}
+.notice{border-left:5px solid var(--accent);background:var(--soft);padding:12px 14px;border-radius:12px;margin:12px 0}.blue{border-left-color:var(--accent2);background:var(--soft2)}.warning{border-left-color:var(--warn);background:#fff7e6}.danger{border-left-color:var(--danger);background:#fff0ee}
+.grid{display:grid;gap:14px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:760px){.grid.two,.grid.three{grid-template-columns:1fr}.nav-inner{overflow:auto;max-height:110px}}
+label{font-weight:700;display:block;margin:14px 0 6px} textarea,input,select{width:100%;border:1px solid #c9d4d0;border-radius:12px;padding:10px 12px;font:inherit;background:#fff;color:var(--ink)} textarea{min-height:95px;resize:vertical}.short textarea{min-height:68px}
+button{border:0;border-radius:12px;padding:10px 14px;font-weight:750;cursor:pointer;background:var(--accent);color:#fff;margin:5px 5px 5px 0}button.secondary{background:#394f63}button.light{background:#e8f0ed;color:#18363a;border:1px solid var(--line)}button.warn{background:#915f0a}button.danger{background:#933a32}.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.visual-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}.visual-card{border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;cursor:pointer}.visual-card img{width:100%;display:block}.visual-card div{padding:8px;font-size:.88rem;font-weight:700}.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.74);z-index:1000;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal-content{max-width:1080px;max-height:92vh;background:#fff;border-radius:12px;overflow:auto;position:relative}.modal-content img{width:100%;display:block}.modal-close{position:absolute;right:8px;top:8px;background:#111;color:#fff;border-radius:999px;padding:8px 12px}
+.output{white-space:pre-wrap;background:#f8fbfa;border:1px solid var(--line);border-radius:14px;padding:14px;min-height:120px}.kpi{background:#f8fbfa;border:1px solid var(--line);border-radius:14px;padding:12px}.kpi strong{display:block;font-size:1.15rem;color:var(--accent)}
+.footer-note{font-size:.85rem;color:var(--muted);margin-top:30px}.pill{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 8px;margin:2px;font-size:.82rem}.print-only{display:none}@media print{nav,.actions,.visual-grid,.modal{display:none!important}.card{box-shadow:none;break-inside:avoid}.print-only{display:block}body{background:white}}
+</style>
+</head>
+<body>
+<header><div class="header-inner"><h1>Chapter 3 SAGE and Suppression Gap Lab</h1><div class="subtitle">A private workbook companion for practicing SAGE, analyzing the Challenger case, naming suppression gaps, and preparing notes you may choose to carry forward into the Navigator or MCCTS.</div></div></header>
+<nav><div class="nav-inner"><a href="#start">Start</a><a href="#visuals">Visuals</a><a href="#case">Case</a><a href="#sage">SAGE</a><a href="#virtue">Virtue & Design</a><a href="#field">Field Bridge</a><a href="#outputs">Outputs</a></div></nav>
+<main>
+<section id="start" class="card">
+<h2>How this fits the course</h2>
+<div class="notice"><strong>Private workbook space:</strong> This workbook is a private thinking space for Chapter 3. You may print, copy, or export your notes if you choose. Nothing is sent automatically.</div>
+<div class="notice blue"><strong>Your work stays with you.</strong> This tool does not upload, grade, or store your responses outside this browser. You may print, copy, revise, clear, or export your notes if you choose. Share only what you decide is appropriate for your course context.</div>
+<p><strong>Carry-forward from Chapter 2:</strong> Your Chapter 2 PRF reflection may be useful here. What does your PRF make salient in the Challenger case that a different PRF might miss?</p>
+<label for="carryForward">Carry-forward note from Chapter 2</label><textarea id="carryForward" data-save placeholder="What did Chapter 2 help you notice about your moral lens, field, or first salience?"></textarea>
+</section>
+<section class="card"><h2>Chapter 3 Orientation: From Moralism to Moral World Design</h2>
+<p>Chapter 3 asks you to move from the thin question, “Who should have tried harder?” to the thicker diagnostic question, “What kind of agency did this institutional world make likely?” The Challenger case is used not only as a professional ethics case, but as the first worked example of SAGE under institutional pressure.</p>
+<div class="grid three"><div class="kpi"><strong>SAGE</strong>Seeing, Analyzing, Generating, Evaluating.</div><div class="kpi"><strong>Suppression Gap</strong>The distance between raw capacity and what the institutional field permits.</div><div class="kpi"><strong>Design Question</strong>What would need to be built so integrity is supported rather than heroic?</div></div>
+</section>
+<section id="visuals" class="card"><h2>Visual Companion Drawer</h2><p class="small">Click any visual to enlarge it. These images support the Chapter 3 argument and can be used while completing the workbook.</p><div id="visualGrid" class="visual-grid"></div></section>
+<section id="case" class="card"><h2>The Challenger Case: Situational and Structural Seeing</h2>
+<div class="notice warning"><strong>Focus:</strong> Name facts and structure before judging character. The question is not only what someone did, but what the institutional architecture routed, rewarded, suppressed, or made costly.</div>
+<label for="caseFacts">1. Situational seeing: Name three morally relevant facts in the Challenger situation.</label><textarea id="caseFacts" data-save placeholder="What information existed? Who had it? What decision was made? What was missing or contested?"></textarea>
+<label for="burdenReversal">2. Burden of proof reversal: What was the specific moment or pattern where the burden shifted?</label><textarea id="burdenReversal" data-save placeholder="Explain how engineers were required to prove danger rather than decision-makers proving safety."></textarea>
+<label for="structuralFeatures">3. Structural seeing: Name three institutional features that shaped what was likely.</label><textarea id="structuralFeatures" data-save placeholder="Communication pathways, authority hierarchy, schedule pressure, decision procedures, embedded values, filtering of expertise..."></textarea>
+</section>
+<section id="sage" class="card"><h2>SAGE Diagnostic Workspace</h2>
+<div class="grid two"><div><h3>1. Seeing</h3><label for="sageSeeSituational">Situational seeing</label><textarea id="sageSeeSituational" data-save></textarea><label for="sageSeeStructural">Structural seeing</label><textarea id="sageSeeStructural" data-save></textarea></div><div><h3>2. Analyzing</h3><label for="sageAnalyzeValues">Values, duties, harms, and virtues at stake</label><textarea id="sageAnalyzeValues" data-save></textarea><label for="sageAnalyzeFrameworks">What different ethical frameworks notice</label><textarea id="sageAnalyzeFrameworks" data-save></textarea></div></div>
+<div class="grid two"><div><h3>3. Generating</h3><label for="sageGenerateOptions">Individual options</label><textarea id="sageGenerateOptions" data-save></textarea><label for="sageGenerateStructural">Constructor / structural repair options</label><textarea id="sageGenerateStructural" data-save></textarea></div><div><h3>4. Evaluating</h3><label for="sageEvaluateJudgment">Judgment holding individual and institutional responsibility together</label><textarea id="sageEvaluateJudgment" data-save></textarea><label for="sageEvaluateLimits">What remains uncertain or difficult?</label><textarea id="sageEvaluateLimits" data-save></textarea></div></div>
+</section>
+<section id="virtue" class="card"><h2>Virtue Ethics, Moralism, and Moral World Design</h2>
+<label for="virtuesRequired">What character traits did this situation require?</label><textarea id="virtuesRequired" data-save placeholder="Courage, honesty, practical wisdom, professional integrity, persistence..."></textarea>
+<label for="virtuesSupported">Were those traits supported or penalized by institutional conditions?</label><textarea id="virtuesSupported" data-save placeholder="For each trait, name whether the field supported, ignored, punished, or made it costly."></textarea>
+<div class="grid two"><div><label for="moralismAnalysis">Moralism analysis: treat this mainly as individual failure.</label><textarea id="moralismAnalysis" data-save></textarea></div><div><label for="worldDesignAnalysis">Moral world design analysis: treat this mainly as institutional architecture.</label><textarea id="worldDesignAnalysis" data-save></textarea></div></div>
+<label for="ebbConclusion">Which analysis does EBB support, and what evidence supports that conclusion?</label><textarea id="ebbConclusion" data-save></textarea>
+</section>
+<section class="card"><h2>Capability Lab / Simulation Connection</h2>
+<p>Use this space after completing the Challenger simulation task. The goal is to connect your slider observations to the chapter's systemic failure analysis.</p>
+<label for="simulationObservation">What did the simulation reveal?</label><textarea id="simulationObservation" data-save placeholder="Did any single slider move the system from Breakdown? What combination was required?"></textarea>
+<label for="rogersConnection">Connect the simulation finding to the Rogers Commission's systemic failure finding.</label><textarea id="rogersConnection" data-save placeholder="Write two or three sentences linking simulation behavior to systemic repair."></textarea>
+</section>
+<section id="field" class="card"><h2>Personal Field Scan Bridge</h2>
+<div class="notice danger"><strong>Private bridge:</strong> You do not need to share this personal bridge publicly. It is designed to help you notice whether the case has remained external or has revealed a structural pattern in one of your own fields.</div>
+<label for="metaAwareness">Meta-awareness: Has the case stayed external, or does it connect to your own institutional experience?</label><textarea id="metaAwareness" data-save></textarea>
+<label for="ownField">Name one current institutional field where you see a structurally similar suppression gap.</label><textarea id="ownField" data-save placeholder="Workplace, school, family system, volunteer organization, professional setting..."></textarea>
+<label for="rawCapacity">Raw capacity: What knowledge, value, skill, or concern could you contribute under supportive conditions?</label><textarea id="rawCapacity" data-save></textarea>
+<label for="permittedExpression">Permitted expression: What does the field actually allow you to express or route effectively?</label><textarea id="permittedExpression" data-save></textarea>
+<label for="suppressionGapScore">Suppression gap number, 1–10</label><input id="suppressionGapScore" data-save type="number" min="1" max="10" placeholder="1 = very low gap, 10 = severe suppression gap" />
+<label for="structuralLever">What structural lever would reduce the gap?</label><textarea id="structuralLever" data-save placeholder="Protected voice, information routing, changed metrics, authority redesign, time buffer, accountability channel..."></textarea>
+<label for="livingThread">Living Thread: What concern, question, or commitment will you carry forward?</label><textarea id="livingThread" data-save></textarea>
+</section>
+<section class="card"><h2>MCCTS Starter Packet</h2><p class="small">Use this if you want to carry selected private SAGE work into public OS2 reasoning. This copies a text packet; it does not submit anything automatically.</p>
+<label for="mcClaim">Possible claim</label><textarea id="mcClaim" data-save></textarea>
+<label for="mcGrounds">Grounds</label><textarea id="mcGrounds" data-save></textarea>
+<label for="mcWarrant">Warrant</label><textarea id="mcWarrant" data-save></textarea>
+<label for="mcBacking">Backing</label><textarea id="mcBacking" data-save></textarea>
+<label for="mcQualifier">Qualifier</label><textarea id="mcQualifier" data-save></textarea>
+<label for="mcRebuttal">Rebuttal</label><textarea id="mcRebuttal" data-save></textarea>
+<label for="mcRepairQuestion">Repair or OS2 question</label><textarea id="mcRepairQuestion" data-save></textarea>
+<div class="actions"><button onclick="copyMCCTS()">Copy MCCTS Starter Packet</button></div>
+</section>
+<section id="outputs" class="card"><h2>Outputs</h2><p class="small">Generate a private summary, copy it, print/save as PDF, or download a Navigator import file using the Fall 2026 Schema v1.1 standard.</p>
+<div class="actions"><button onclick="generateSummary()">Generate Summary</button><button class="secondary" onclick="copySummary()">Copy Summary</button><button class="light" onclick="window.print()">Print / Save as PDF</button><button class="warn" onclick="downloadNavigatorFile()">Download Private Navigator Import File</button><button class="danger" onclick="clearResponses()">Clear My Responses</button></div>
+<div id="summaryOutput" class="output" aria-live="polite"></div>
+</section>
+<div class="footer-note">C3-SAGE-E v1 · EBB Digital Ecosystem Fall 2026 Standard · Schema v1.1 · Local private workbook companion.</div>
+</main>
+<div id="imageModal" class="modal" onclick="closeModal(event)"><div class="modal-content"><button class="modal-close" onclick="closeModal(event)">Close</button><img id="modalImage" alt="Enlarged visual" /></div></div>
+<script>
+const APP_KEY='C3-SAGE-E_v1_local_notes';
+const sourceApp='C3-SAGE-E';
+const chapter='3';
+const chapterTitle='SAGE and Suppression Gap';
+const chapterEntryKey='chapter-3-sage-suppression-gap';
+const visuals=[
+ ['assets/c3-01-architecture-of-ethical-failure.jpg','What Kind of World? The Architecture of Ethical Failure'],
+ ['assets/c3-02-diagnostic-shift.jpg','The Diagnostic Shift: from moralism to moral world design'],
+ ['assets/c3-03-case-january-27-1986.jpg','The Case: January 27, 1986'],
+ ['assets/c3-04-burden-of-proof-reversal.jpg','The Burden of Proof Reversal'],
+ ['assets/c3-05-sage-diagnostic-framework.jpg','The SAGE Diagnostic Framework'],
+ ['assets/c3-06-sage-step-1-structural-seeing.jpg','SAGE Step 1: Structural Seeing'],
+ ['assets/c3-07-sage-step-2-coherence-lenses.jpg','SAGE Step 2: Coherence Lenses'],
+ ['assets/c3-08-ethical-theories-diagnostic-tools.jpg','Ethical Theories as Institutional Diagnostic Tools'],
+ ['assets/c3-09-limits-of-virtue-under-pressure.jpg','The Limits of Virtue Under Pressure'],
+ ['assets/c3-10-sage-step-3-generating-alternatives.jpg','SAGE Step 3: Generating Alternatives'],
+ ['assets/c3-11-sage-step-4-suppression-gap.jpg','SAGE Step 4: The Suppression Gap'],
+ ['assets/c3-12-systemic-failure-requires-systemic-repair.jpg','Systemic Failure Requires Systemic Repair'],
+ ['assets/c3-13-carrying-the-good-through-time.jpg','Carrying the Good Through Time']
+];
+function $(id){return document.getElementById(id)}
+function val(id){const el=$(id); return el ? (el.value||'').trim() : ''}
+function fields(){return Array.from(document.querySelectorAll('[data-save]'))}
+function saveLocal(){const data={}; fields().forEach(el=>data[el.id]=el.value); localStorage.setItem(APP_KEY,JSON.stringify(data))}
+function loadLocal(){try{const data=JSON.parse(localStorage.getItem(APP_KEY)||'{}'); fields().forEach(el=>{if(data[el.id]!==undefined) el.value=data[el.id]})}catch(e){}}
+function initVisuals(){const grid=$('visualGrid'); visuals.forEach(v=>{const card=document.createElement('div'); card.className='visual-card'; card.innerHTML='<img src="'+v[0]+'" alt="'+v[1]+'"><div>'+v[1]+'</div>'; card.onclick=()=>openModal(v[0],v[1]); grid.appendChild(card);});}
+function openModal(src,alt){$('modalImage').src=src; $('modalImage').alt=alt; $('imageModal').classList.add('open')}
+function closeModal(e){if(e) e.stopPropagation(); $('imageModal').classList.remove('open')}
+function buildSummary(){return `Chapter 3 SAGE and Suppression Gap Lab\n\nCarry-forward from Chapter 2:\n${val('carryForward')}\n\nSituational Seeing — Case Facts:\n${val('caseFacts')}\n\nBurden of Proof Reversal:\n${val('burdenReversal')}\n\nStructural Seeing — Institutional Features:\n${val('structuralFeatures')}\n\nSAGE — Seeing:\nSituational: ${val('sageSeeSituational')}\nStructural: ${val('sageSeeStructural')}\n\nSAGE — Analyzing:\nValues/frameworks: ${val('sageAnalyzeValues')}\nFramework comparison: ${val('sageAnalyzeFrameworks')}\n\nSAGE — Generating:\nIndividual options: ${val('sageGenerateOptions')}\nStructural repair: ${val('sageGenerateStructural')}\n\nSAGE — Evaluating:\nJudgment: ${val('sageEvaluateJudgment')}\nRemaining uncertainty: ${val('sageEvaluateLimits')}\n\nVirtue Ethics and Moral World Design:\nVirtues required: ${val('virtuesRequired')}\nSupported or penalized: ${val('virtuesSupported')}\nMoralism analysis: ${val('moralismAnalysis')}\nMoral world design analysis: ${val('worldDesignAnalysis')}\nEBB conclusion: ${val('ebbConclusion')}\n\nCapability Lab / Simulation Connection:\n${val('simulationObservation')}\n${val('rogersConnection')}\n\nPersonal Field Scan Bridge:\nMeta-awareness: ${val('metaAwareness')}\nField: ${val('ownField')}\nRaw capacity: ${val('rawCapacity')}\nPermitted expression: ${val('permittedExpression')}\nSuppression gap score: ${val('suppressionGapScore')}\nStructural lever: ${val('structuralLever')}\nLiving Thread: ${val('livingThread')}\n`;}
+function generateSummary(){const s=buildSummary(); $('summaryOutput').textContent=s; saveLocal(); return s;}
+async function copySummary(){const s=generateSummary(); await navigator.clipboard.writeText(s); alert('Summary copied.');}
+function buildMCCTS(){return `MCCTS Starter Packet\n\nSource:\nChapter 3 SAGE and Suppression Gap Lab\n\nCase:\nRoger Boisjoly and Challenger\n\nOS1 Starting Response:\n${val('carryForward')}\n\nSAGE — See:\nSituational: ${val('sageSeeSituational') || val('caseFacts')}\nStructural: ${val('sageSeeStructural') || val('structuralFeatures')}\n\nSAGE — Analyze:\n${val('sageAnalyzeValues')}\n${val('sageAnalyzeFrameworks')}\n\nPossible Claim:\n${val('mcClaim')}\n\nGrounds:\n${val('mcGrounds')}\n\nWarrant:\n${val('mcWarrant')}\n\nBacking:\n${val('mcBacking')}\n\nQualifier:\n${val('mcQualifier')}\n\nRebuttal:\n${val('mcRebuttal')}\n\nRepair or OS2 Question:\n${val('mcRepairQuestion') || val('structuralLever')}\n`;}
+async function copyMCCTS(){await navigator.clipboard.writeText(buildMCCTS()); alert('MCCTS Starter Packet copied.');}
+function payload(){
+ return {
+  prf:{carry_forward_from_chapter_2:val('carryForward'), moral_salience_in_case:val('metaAwareness')},
+  sage:{
+   see:{situational:val('sageSeeSituational')||val('caseFacts'), structural:val('sageSeeStructural')||val('structuralFeatures'), burden_of_proof_reversal:val('burdenReversal')},
+   analyze:{values:val('sageAnalyzeValues'), frameworks:val('sageAnalyzeFrameworks'), virtues:val('virtuesRequired'), moralism_vs_world_design:val('ebbConclusion')},
+   generate:{options:val('sageGenerateOptions'), repair_options:val('sageGenerateStructural'), system_design:val('worldDesignAnalysis')},
+   engage:{judgment:val('sageEvaluateJudgment'), evaluation:val('sageEvaluateLimits'), rogers_connection:val('rogersConnection')}
+  },
+  fields:[{name:'Challenger / Morton Thiokol / NASA decision field', structural_constraints:val('structuralFeatures'), what_field_makes_costly:val('virtuesSupported'), suppression_gap:{raw_capacity:'Engineering knowledge and warning capacity', permitted_expression:'Warning was expressed but not routed with authority to halt launch', cause:val('burdenReversal'), possible_reduction:val('sageGenerateStructural')}},{name:val('ownField'), structural_constraints:val('structuralLever'), suppression_gap:{raw_capacity:val('rawCapacity'), permitted_expression:val('permittedExpression'), score:val('suppressionGapScore'), cause:val('metaAwareness'), possible_reduction:val('structuralLever')}}],
+  threads:[{title:'Chapter 3 Suppression Gap Thread', text:val('livingThread'), source_chapter:'3', status:'active'}],
+  biobond:{sources:'', protective_practices:'', support_conditions:''},
+  document_capsules:[{title:'Challenger Burden of Proof Reversal', source:'Chapter 3', observation:val('burdenReversal'), why_it_matters:val('ebbConclusion'), connections:['SAGE','Field','Suppression Gap']},{title:'Capability Lab Challenger Observation', source:'Capability Lab', observation:val('simulationObservation'), why_it_matters:val('rogersConnection'), connections:['Simulation','Systemic Repair','Document Capsule']}],
+  reflection_prep:{summary:buildSummary(), carry_forward:val('livingThread'), student_selected_notes:val('ebbConclusion')},
+  chapter_specific:{mccts_starter_packet:{os1_response:val('carryForward'), sage_see:val('sageSeeSituational')+'\n'+val('sageSeeStructural'), sage_analyze:val('sageAnalyzeValues')+'\n'+val('sageAnalyzeFrameworks'), claim:val('mcClaim'), grounds:val('mcGrounds'), warrant:val('mcWarrant'), backing:val('mcBacking'), qualifier:val('mcQualifier'), rebuttal:val('mcRebuttal'), repair_question:val('mcRepairQuestion')}}
+ };
+}
+function countWords(){let text=fields().map(el=>el.value).join(' '); let m=text.trim().match(/\S+/g); return m?m.length:0}
+function sectionsWithText(){return fields().filter(el=>el.value.trim()).length}
+function downloadNavigatorFile(){saveLocal(); const now=new Date().toISOString(); const data={ebb_export_type:'chapter_workbook', schema_version:'1.1', source_app:sourceApp, chapter:chapter, chapter_title:chapterTitle, chapter_entry_key:chapterEntryKey, export_id:sourceApp+'-'+now.replace(/[:.]/g,'-')+'-'+Math.random().toString(36).slice(2), created_at:now, updated_at:now, student_control_notice:'This file was generated locally. The student chooses whether to import, keep, revise, print, copy, or share it.', payload:payload(), engagement_metadata:{sections_started:sectionsWithText(), sections_with_text:sectionsWithText(), estimated_word_count:countWords(), private_content_included:true, student_generated_export:true}}; const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='C3-SAGE-E_Navigator_Import_'+new Date().toISOString().slice(0,10)+'.json'; document.body.appendChild(a); a.click(); URL.revokeObjectURL(a.href); a.remove();}
+function clearResponses(){if(confirm('Clear all responses stored in this browser for this Chapter 3 workbook?')){fields().forEach(el=>el.value=''); localStorage.removeItem(APP_KEY); $('summaryOutput').textContent='';}}
+document.addEventListener('input',e=>{if(e.target && e.target.matches('[data-save]')) saveLocal()});
+document.addEventListener('DOMContentLoaded',()=>{initVisuals(); loadLocal();});
+</script>
+</body>
+</html>
