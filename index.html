@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>C3-SAGE-E v1 — Chapter 3 SAGE and Suppression Gap Lab</title>
+<title>C3-SAGE-E v1.1 — Chapter 3 SAGE, Suppression Gap, and Critical Thinking Mini-Lab</title>
 <style>
 :root{--bg:#f5f7f4;--panel:#ffffff;--ink:#1d2529;--muted:#5f6b70;--line:#d9e2dd;--accent:#1f766e;--accent2:#314f7a;--warn:#8a5a00;--soft:#edf6f3;--soft2:#eef2f8;--danger:#8d2d22;--shadow:0 10px 30px rgba(20,40,50,.08)}
 *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.48} 
@@ -24,7 +24,7 @@ button{border:0;border-radius:12px;padding:10px 14px;font-weight:750;cursor:poin
 </head>
 <body>
 <header><div class="header-inner"><h1>Chapter 3 SAGE and Suppression Gap Lab</h1><div class="subtitle">A private workbook companion for practicing SAGE, analyzing the Challenger case, naming suppression gaps, and preparing notes you may choose to carry forward into the Navigator or MCCTS.</div></div></header>
-<nav><div class="nav-inner"><a href="#start">Start</a><a href="#visuals">Visuals</a><a href="#case">Case</a><a href="#sage">SAGE</a><a href="#virtue">Virtue & Design</a><a href="#field">Field Bridge</a><a href="#outputs">Outputs</a></div></nav>
+<nav><div class="nav-inner"><a href="#start">Start</a><a href="#visuals">Visuals</a><a href="#case">Case</a><a href="#sage">SAGE</a><a href="#virtue">Virtue & Design</a><a href="#field">Field Bridge</a><a href="#ctlab">CT Mini-Lab</a><a href="#outputs">Outputs</a></div></nav>
 <main>
 <section id="start" class="card">
 <h2>How this fits the course</h2>
@@ -69,6 +69,15 @@ button{border:0;border-radius:12px;padding:10px 14px;font-weight:750;cursor:poin
 <label for="structuralLever">What structural lever would reduce the gap?</label><textarea id="structuralLever" data-save placeholder="Protected voice, information routing, changed metrics, authority redesign, time buffer, accountability channel..."></textarea>
 <label for="livingThread">Living Thread: What concern, question, or commitment will you carry forward?</label><textarea id="livingThread" data-save></textarea>
 </section>
+<section id="ctlab" class="card"><h2>Critical Thinking Mini-Lab</h2>
+<div class="notice blue"><strong>Toolbelt Focus:</strong> reasons, evidence, inference, testimony credibility, objection and reply.</div>
+<p><strong>Chapter Connection:</strong> In the Challenger case, moral failure did not occur only because someone lacked virtue. It also occurred because evidence, testimony, and uncertainty were routed through an institutional field that made some warnings harder to hear. This Mini-Lab helps you practice the critical thinking skills needed to evaluate warning testimony fairly before turning the case into public reasoning.</p>
+<label for="ctPractice">Practice Prompt: What evidence supported the warning? Why was the warning suppressed or discounted?</label><textarea id="ctPractice" data-save placeholder="Name the evidence, uncertainty, and decision context. Then explain how the warning lost authority or visibility."></textarea>
+<label for="ctRepair">Repair or Revision: Rewrite a weak response to testimony so that it evaluates the evidence rather than dismissing the person.</label><textarea id="ctRepair" data-save placeholder="Example: Instead of 'ignore the engineer because he is negative,' evaluate the test data, uncertainty, role expertise, and risk conditions."></textarea>
+<label for="ctObjectionReply">Objection and Reply: What would a thoughtful objector say about your analysis, and how would you respond?</label><textarea id="ctObjectionReply" data-save placeholder="Consider schedule pressure, uncertainty, authority, or competing duties. Then answer the objection carefully."></textarea>
+<label for="ctPublicBridge">Public Reasoning Bridge: Create a public claim about when institutions have a responsibility to protect warning voices.</label><textarea id="ctPublicBridge" data-save placeholder="Write this without revealing private material. Make it suitable for discussion in MCCTS or class."></textarea>
+<div class="notice"><strong>Bridge to MCCTS:</strong> Your public claim can become the MCCTS claim; your evidence can become grounds; your reason why evidence should be taken seriously can become the warrant; and your objection/reply can help fill rebuttal and reply.</div>
+</section>
 <section class="card"><h2>MCCTS Starter Packet</h2><p class="small">Use this if you want to carry selected private SAGE work into public OS2 reasoning. This copies a text packet; it does not submit anything automatically.</p>
 <label for="mcClaim">Possible claim</label><textarea id="mcClaim" data-save></textarea>
 <label for="mcGrounds">Grounds</label><textarea id="mcGrounds" data-save></textarea>
@@ -83,11 +92,11 @@ button{border:0;border-radius:12px;padding:10px 14px;font-weight:750;cursor:poin
 <div class="actions"><button onclick="generateSummary()">Generate Summary</button><button class="secondary" onclick="copySummary()">Copy Summary</button><button class="light" onclick="window.print()">Print / Save as PDF</button><button class="warn" onclick="downloadNavigatorFile()">Download Private Navigator Import File</button><button class="danger" onclick="clearResponses()">Clear My Responses</button></div>
 <div id="summaryOutput" class="output" aria-live="polite"></div>
 </section>
-<div class="footer-note">C3-SAGE-E v1 · EBB Digital Ecosystem Fall 2026 Standard · Schema v1.1 · Local private workbook companion.</div>
+<div class="footer-note">C3-SAGE-E v1.1 · EBB-CT-6 Chapter 3 Mini-Lab Integration Patch · EBB Digital Ecosystem Fall 2026 Standard · Schema v1.1 · Local private workbook companion.</div>
 </main>
 <div id="imageModal" class="modal" onclick="closeModal(event)"><div class="modal-content"><button class="modal-close" onclick="closeModal(event)">Close</button><img id="modalImage" alt="Enlarged visual" /></div></div>
 <script>
-const APP_KEY='C3-SAGE-E_v1_local_notes';
+const APP_KEY='C3-SAGE-E_v1_1_local_notes';
 const sourceApp='C3-SAGE-E';
 const chapter='3';
 const chapterTitle='SAGE and Suppression Gap';
@@ -134,7 +143,8 @@ function payload(){
   biobond:{sources:'', protective_practices:'', support_conditions:''},
   document_capsules:[{title:'Challenger Burden of Proof Reversal', source:'Chapter 3', observation:val('burdenReversal'), why_it_matters:val('ebbConclusion'), connections:['SAGE','Field','Suppression Gap']},{title:'Capability Lab Challenger Observation', source:'Capability Lab', observation:val('simulationObservation'), why_it_matters:val('rogersConnection'), connections:['Simulation','Systemic Repair','Document Capsule']}],
   reflection_prep:{summary:buildSummary(), carry_forward:val('livingThread'), student_selected_notes:val('ebbConclusion')},
-  chapter_specific:{mccts_starter_packet:{os1_response:val('carryForward'), sage_see:val('sageSeeSituational')+'\n'+val('sageSeeStructural'), sage_analyze:val('sageAnalyzeValues')+'\n'+val('sageAnalyzeFrameworks'), claim:val('mcClaim'), grounds:val('mcGrounds'), warrant:val('mcWarrant'), backing:val('mcBacking'), qualifier:val('mcQualifier'), rebuttal:val('mcRebuttal'), repair_question:val('mcRepairQuestion')}}
+  critical_thinking_mini_lab:{toolbelt_focus:'reasons; evidence; inference; testimony credibility; objection and reply', practice_response:val('ctPractice'), repair_or_revision:val('ctRepair'), objection_and_reply:val('ctObjectionReply'), public_reasoning_bridge:val('ctPublicBridge')},
+  chapter_specific:{mccts_starter_packet:{os1_response:val('carryForward'), sage_see:val('sageSeeSituational')+'\n'+val('sageSeeStructural'), sage_analyze:val('sageAnalyzeValues')+'\n'+val('sageAnalyzeFrameworks'), ct_public_bridge:val('ctPublicBridge'), ct_objection_reply:val('ctObjectionReply'), claim:val('mcClaim'), grounds:val('mcGrounds'), warrant:val('mcWarrant'), backing:val('mcBacking'), qualifier:val('mcQualifier'), rebuttal:val('mcRebuttal'), repair_question:val('mcRepairQuestion')}}
  };
 }
 function countWords(){let text=fields().map(el=>el.value).join(' '); let m=text.trim().match(/\S+/g); return m?m.length:0}
